@@ -2,14 +2,14 @@
 
 ## 1. Overview
 
-CloudDesk was developed using AI-assisted development,
-manual code review, debugging and independent testing.
+CloudDesk is a MERN-based incident management application developed
+using AI-assisted development, manual code review, debugging and
+independent testing.
 
-The Frigga Cloud Labs technical assessment requires the
-use of the Code0 VS Code extension during development.
+As part of the Frigga Cloud Labs technical assessment, Code0 was
+used to perform five development and technical review activities.
 
-An attempt was made to configure and use Code0, but
-the AI provider connection could not be completed.
+Date: 31 December 2026
 
 ## 2. Code0 Setup Environment
 
@@ -17,192 +17,299 @@ the AI provider connection could not be completed.
 | --- | --- |
 | Operating System | Windows |
 | Development Environment | Visual Studio Code |
-| Extension | Code0 by Frigga Cloud |
+| Extension | Code0 (CodeZero) |
 | Project | CloudDesk |
 | Technology Stack | MERN |
-| Selected AI Provider | OpenRouter |
-| Selected Model | Auto (free) |
-| Connection Status | Blocked |
+| AI Provider | GitHub Copilot |
+| Model | Default |
+| Agent | Code-Zero |
+| Copilot CLI Version | 1.0.129 |
+| Connection Status | Successful |
+| Completed Activities | 5 |
 
-## 3. Code0 Setup Attempt
+## 3. Setup and Troubleshooting
 
-The following activities were performed:
+Initially, Code0 could not connect to OpenRouter.
 
-1. Installed the Code0 VS Code extension.
-2. Opened the CloudDesk project in Visual Studio Code.
-3. Accessed the Code0 chat interface.
-4. Selected OpenRouter as the AI provider.
-5. Attempted to ask a question about MongoDB integration.
-6. Encountered an OpenRouter connection error.
-7. Attempted the OpenRouter account configuration process.
-8. Could not complete the connection successfully.
+After switching to GitHub Copilot, another error occurred because
+GitHub Copilot CLI was not installed.
 
-### Observed Error
+The following steps resolved the issue:
 
-```text
-OpenRouter is not connected.
+1. Installed GitHub Copilot CLI.
 
-Connect your OpenRouter account from CodeZero's
-Settings view, or run "CodeZero: Connect OpenRouter"
-from the Command Palette, then try again.
-```
+   ```bash
+   npm install -g @github/copilot
+   ```
 
-### Outcome
+2. Verified the installation.
 
-Code0 was installed and explored, but successful
-AI-assisted development activities could not be
-completed due to the connection problem.
+   ```bash
+   copilot --version
+   ```
 
-The required 3–5 successful Code0 development
-activities remain pending.
+3. Authenticated using the GitHub account.
+4. Selected Copilot as the AI provider in Code0.
+5. Selected the Code-Zero agent.
+6. Successfully received responses to development review prompts.
 
-## 4. Planned Code0 Development Activities
+## 4. Completed Code0 Development Activities
 
-The following activities are prepared for execution
-when the Code0 connection becomes available.
+### Activity 1: Project Architecture and Folder Structure
 
-They are not represented as completed activities.
+**Actual prompt:**
 
-### Activity 1: MongoDB Schema Review
+Explain the folder structure of my CloudDesk project.
+Do not modify any files.
 
-- Task: Review User, Incident and Counter schemas.
-- Status: Blocked.
-- Code0 suggestions: Not available.
-- Changes based on Code0: None.
-- Independent verification: Pending.
+**Code0 findings:**
 
-Planned prompt:
+- Explained the MERN application folder structure.
+- Identified backend controllers, models, routes and middleware.
+- Explained MongoDB configuration and Express server startup.
+- Identified React pages, components, authentication context and routes.
+- Explained Axios-based frontend and backend communication.
+- Explained root-level development and testing commands.
 
-```text
-Review the CloudDesk Mongoose models. Identify
-validation gaps, database indexing improvements,
-password exposure risks and incident resolution
-timestamp issues.
-```
+**Decision:** Accepted the architectural explanation.
 
-### Activity 2: REST API Controller Review
+**Verification:** Compared the findings with the project structure.
 
-- Task: Review authentication and incident controllers.
-- Status: Blocked.
-- Code0 suggestions: Not available.
-- Changes based on Code0: None.
-- Independent verification: Pending.
+**Changes made:** None.
 
-Planned prompt:
+**Status:** Completed.
 
-```text
-Review CloudDesk Express API controllers. Verify
-ownership checks, input validation, pagination,
-duplicate email handling and error responses.
-```
+### Activity 2: REST API and Incident CRUD Review
 
-### Activity 3: React Component Review
+**Actual prompt:**
 
-- Task: Review React pages, forms and protected routes.
-- Status: Blocked.
-- Code0 suggestions: Not available.
-- Changes based on Code0: None.
-- Independent verification: Pending.
+Review backend/controllers/incidentController.js,
+backend/routes/incidentRoutes.js and
+backend/validators/incidentValidators.js.
 
-Planned prompt:
+Explain incident CRUD operations, user ownership checks,
+input validation and pagination. Identify any remaining
+functional issues.
 
-```text
-Review CloudDesk React components for runtime errors,
-routing issues, responsive layouts, accessibility
-and form validation.
-```
+Inspect only these relevant source files. Do not modify files
+or access .env credentials. Keep the findings concise.
 
-### Activity 4: Authentication and API Integration
+**Code0 findings:**
 
-- Task: Review JWT authentication and Axios integration.
-- Status: Blocked.
-- Code0 suggestions: Not available.
-- Changes based on Code0: None.
-- Independent verification: Pending.
+- Explained incident creation, retrieval, updates and deletion.
+- Confirmed incident queries enforce user ownership.
+- Identified MongoDB ObjectId validation.
+- Reviewed title and description validation.
+- Reviewed category, priority and status restrictions.
+- Explained pagination, filtering, sorting and safe search.
+- Identified limitations involving partial updates and invalid filters.
 
-Planned prompt:
+**Decision:** Accepted the review findings. Retained full-field PUT
+validation as the existing API design. Additional filter validation
+may be considered in future improvements.
 
-```text
-Review CloudDesk cookie-based JWT authentication.
-Verify login persistence, logout, CORS configuration,
-protected routes and credential handling.
-```
+**Verification:** Compared findings against existing CRUD, ownership,
+search, filtering and pagination test results.
 
-### Activity 5: Testing and Code Quality
+**Changes made:** None.
 
-- Task: Review automated tests and code quality.
-- Status: Blocked.
-- Code0 suggestions: Not available.
-- Changes based on Code0: None.
-- Independent verification: Pending.
+**Status:** Completed.
 
-Planned prompt:
+### Activity 3: MongoDB Database Schema Review
 
-```text
-Review CloudDesk automated tests and identify
-important missing regression tests for authentication,
-incident ownership, pagination and profile updates.
-```
+**Actual prompt:**
 
-## 5. Other AI-Assisted Development Activities
+Review backend/models/User.js, backend/models/Incident.js,
+backend/models/Counter.js and backend/services/incidentService.js.
 
-GitHub Copilot and ChatGPT were used for development
-assistance, code explanations, debugging and
-implementation guidance.
+Explain the database schemas, relationships, unique indexes,
+password hashing and incident ID generation. Identify validation
+gaps or database integrity concerns.
 
-The following activities are separate from Code0 usage.
+Inspect only these files. Do not modify files or access .env
+credentials. Keep the findings concise.
+
+**Code0 findings:**
+
+- Explained the User, Incident and Counter schemas.
+- Reviewed unique email and incident ID constraints.
+- Identified bcrypt password hashing.
+- Explained password field selection and comparison.
+- Reviewed incident ownership references and database indexes.
+- Explained automatically generated incident IDs.
+- Suggested additional database-level validation and integrity checks.
+
+**Decision:** Accepted the findings. Additional schema-level validation
+and concurrency testing were identified as future improvements.
+
+**Verification:** Compared the findings with the existing models,
+database integration and MongoDB Compass inspection results.
+
+**Changes made:** None.
+
+**Status:** Completed.
+
+### Activity 4: Authentication and API Integration Review
+
+**Actual prompt:**
+
+Review backend/controllers/authController.js,
+backend/middleware/auth.js, backend/middleware/origin.js,
+backend/utils/authCookies.js, backend/validators/authValidators.js
+and frontend/src/services/api.js.
+
+Explain JWT authentication, password verification, HTTP-only cookies,
+login persistence, logout, request validation and unauthorized access
+handling.
+
+Identify any remaining security or functional concerns.
+
+Do not modify files or access .env credentials.
+Keep the findings concise.
+
+**Code0 findings:**
+
+- Explained JWT generation and verification.
+- Reviewed bcrypt-based password verification.
+- Explained HTTP-only authentication cookies.
+- Reviewed login persistence and logout behavior.
+- Explained protected API access.
+- Reviewed frontend Axios credential handling.
+- Identified potential improvements to token expiration consistency
+  and token revocation.
+
+**Decision:** Accepted the authentication explanation. Additional
+authentication hardening was recorded as a future improvement.
+
+**Verification:** Compared findings with previously completed manual
+login, registration, logout, refresh and protected-route tests.
+
+**Changes made:** None.
+
+**Status:** Completed.
+
+### Activity 5: Automated Testing and Code Quality Review
+
+**Actual prompt:**
+
+Review backend/tests/api.test.js and
+frontend/src/tests/AuthPages.test.jsx.
+
+Explain the existing automated test cases and their coverage.
+Identify important missing test scenarios for authentication,
+incident CRUD, user isolation, pagination and profile management.
+
+Do not modify any files. Keep the findings concise.
+
+**Code0 findings:**
+
+- Reviewed six backend integration tests.
+- Reviewed two frontend component tests.
+- Explained authentication and registration test coverage.
+- Reviewed incident CRUD and user isolation tests.
+- Reviewed dashboard and validation test coverage.
+- Suggested additional automated tests for pagination,
+  profile updates, logout and token expiration.
+
+**Decision:** Accepted the test coverage review. Additional regression
+tests were recorded as future improvements.
+
+**Verification:** Compared the findings with the actual Vitest
+execution results.
+
+**Changes made:** None.
+
+**Status:** Completed.
+
+## 5. Code0 Activity Summary
+
+| Activity | Result |
+| --- | --- |
+| Project architecture review | Completed |
+| REST API and CRUD review | Completed |
+| MongoDB schema review | Completed |
+| Authentication review | Completed |
+| Automated testing review | Completed |
+
+Total successful Code0 activities: 5
+
+These activities were technical reviews. Code0 was instructed not
+to modify files. Its recommendations were evaluated against the
+existing application behavior, source code and testing results.
+
+Repository indexing was unavailable during the architecture review,
+but Code0 successfully inspected local project files.
+
+## 6. Other AI-Assisted Development Activities
+
+GitHub Copilot and ChatGPT were also used for development assistance,
+debugging and implementation guidance.
+
+These activities are separate from the five Code0 reviews.
 
 | Development Activity | Outcome |
 | --- | --- |
 | MERN application planning | Project architecture established |
-| Backend connectivity debugging | MongoDB connection established |
-| React rendering investigation | Invalid JavaScript method corrected |
+| MongoDB connectivity | Database connection established |
+| React runtime debugging | Invalid JavaScript method corrected |
 | Pagination debugging | Next and Previous functionality corrected |
 | Dashboard chart review | Consistent colour mapping implemented |
-| Authentication review | Email normalization made consistent |
-| Documentation assistance | README and technical documentation prepared |
+| Authentication review | Email normalization improved |
+| Documentation | Project and API documentation prepared |
 
-## 6. Independent Verification
+## 7. Independent Verification
 
-The generated and modified code was independently
-verified through:
+Application verification included:
 
 - Browser-based functional testing
-- MongoDB Compass database inspection
-- Backend REST API integration tests
-- Frontend component tests
-- Authentication and authorization checks
-- Incident CRUD operations
-- Pagination and filtering verification
-- Responsive layout checks
+- MongoDB Compass inspection
+- Backend integration testing
+- Frontend component testing
+- Authentication and authorization testing
+- Incident CRUD verification
+- Search and filtering verification
+- Pagination testing
 - Frontend linting
 - Production build verification
 
-## 7. Verified Application Results
+The following results were obtained during application testing
+on 31 December 2026, before the Code0 review activities.
 
 | Verification | Result |
 | --- | --- |
 | Backend automated tests | 6/6 passed |
 | Frontend automated tests | 2/2 passed |
+| Total automated tests | 8/8 passed |
 | Frontend lint errors | 0 |
 | Frontend lint warnings | 0 |
 | Production build | Successful |
 | MongoDB integration | Working |
 | Manual functional testing | Passed for tested workflows |
 
-For detailed results, refer to:
+The production build reported a JavaScript bundle size warning.
+Code splitting remains a possible future optimization.
 
-[Testing Documentation](TESTING.md)
+Refer to [Testing Documentation](TESTING.md) for more details.
 
-## 8. Conclusion
+## 8. Future Improvements
 
-AI-assisted development was combined with independent
-code review, debugging and application testing.
+- Expand automated regression test coverage.
+- Add more database-level validation.
+- Improve authentication token lifecycle management.
+- Validate incident list query parameters.
+- Optimize the frontend bundle through code splitting.
 
-The Code0 extension was installed and its setup was
-attempted. However, successful Code0-assisted
-development remains pending due to the provider
-connection issue.
+## 9. Conclusion
 
-No activities performed using other AI tools are
-represented as Code0 activities.
+Code0 was successfully configured using GitHub Copilot CLI and
+used to complete five technical development review activities.
+
+The reviews helped evaluate the application architecture,
+REST API implementation, database schemas, authentication
+and automated test coverage.
+
+The suggestions were evaluated rather than applied automatically.
+No source code changes were made during these five review activities.
+
+Other AI-assisted development activities are documented separately
+and are not represented as Code0 usage.

@@ -361,8 +361,7 @@ Captured application pages include:
   has not been implemented.
 - Load and performance testing have not been conducted.
 - Cross-browser compatibility has not been comprehensively tested.
-- Code0 activities are pending because the provider
-  connection could not be completed.
+
 
 ## 12. Final Conclusion
 
