@@ -1,152 +1,554 @@
-# CloudDesk
+# CloudDesk – IT Incident Management System
 
-CloudDesk is a complete MERN-stack IT incident and service request management application built for a professional software developer assessment.
+CloudDesk is a full-stack MERN application designed to help users report, organize, prioritize, monitor and resolve technical incidents through a centralized dashboard.
+
+This project was developed as part of the Software Developer Intern technical assessment for Frigga Cloud Labs.
+
+## Project Overview
+
+### Problem Statement
+
+Organizations frequently experience technical issues such as network outages, software failures, hardware problems and server disruptions. Managing these incidents manually makes tracking, prioritization and resolution difficult.
+
+### Proposed Solution
+
+CloudDesk provides a centralized platform where users can create incidents, manage their status, assign priorities and monitor incident statistics through an interactive dashboard.
 
 ## Features
 
-- User registration, login, logout and persistent JWT-cookie authentication
-- User-specific incident dashboard with real MongoDB statistics
-- Incident CRUD with unique human-readable IDs
-- Server-side search, category/priority/status filters, sorting and pagination
-- Status updates, profile updates, protected routes and responsive layouts
-- Helmet, CORS restrictions, origin verification, rate limiting and centralized validation
+### Authentication and User Management
+
+- User registration and login
+- Secure password hashing using bcryptjs
+- JWT-based authentication using HTTP-only cookies
+- Protected application routes
+- Persistent login sessions
+- Duplicate email prevention
+- User profile management
+- User-specific data isolation
+- Secure logout
+
+### Incident Management
+
+- Create, view, update and delete incidents
+- Automatically generated unique incident IDs
+- Incident categorization
+- Priority and status management
+- Search by incident title or ID
+- Category, priority and status filtering
+- Incident sorting
+- Server-side pagination
+- Delete confirmation
+- Created and updated timestamps
+
+### Dashboard
+
+- Total incident count
+- Open incident count
+- In-progress incident count
+- Resolved incident count
+- Critical incident count
+- Interactive status distribution chart
+- Interactive priority distribution chart
+- Recent incidents table
+- Real-time statistics fetched from the backend on dashboard load
+
+### User Interface
+
+- Professional SaaS-style dashboard
+- Responsive sidebar navigation
+- Mobile-friendly layouts
+- Form validation
+- Loading indicators
+- Empty states
+- Error handling
+- Toast notifications
 
 ## Technology Stack
 
-- React 19, Vite, Tailwind CSS, React Router, Axios, Lucide, Recharts
-- Node.js, Express 5, Mongoose, JWT, bcryptjs
-- MongoDB
-- Vitest, React Testing Library, Supertest
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React.js, Vite, JavaScript |
+| Styling | Tailwind CSS, CSS |
+| Navigation | React Router DOM |
+| API Integration | Axios |
+| Icons | Lucide React |
+| Data Visualization | Recharts |
+| Notifications | React Hot Toast |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JWT, bcryptjs |
+| Validation | Express Validator |
+| Security | Helmet, CORS, Express Rate Limit |
+| Testing | Vitest, Supertest, React Testing Library |
+| Code Quality | Oxlint |
+| Version Control | Git, GitHub |
 
-## Architecture
+## Application Architecture
 
 ```mermaid
-flowchart LR
-  Browser[React SPA] -->|HTTPS / credentials| API[Express REST API]
-  API --> Auth[JWT and cookie middleware]
-  API --> Controllers[Controllers and validation]
-  Controllers --> Mongo[(MongoDB / Mongoose)]
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[React Router and Auth Context]
+    C --> D[Axios API Client]
+    D --> E[Express REST API]
+    E --> F[Authentication and Validation Middleware]
+    F --> G[Controllers]
+    G --> H[Mongoose Models]
+    H --> I[(MongoDB Database)]
 ```
 
-## Folder Structure
+The React frontend communicates with the Express backend through REST APIs. The backend validates requests, authenticates users and performs database operations using Mongoose.
+
+## Project Structure
 
 ```text
 CloudDesk/
-  frontend/src/{pages,components,context,routes,services,tests}/
-  backend/{config,controllers,middleware,models,routes,services,utils,validators,tests}/
-  docs/
-  screenshots/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── tests/
+│   ├── utils/
+│   ├── validators/
+│   ├── app.js
+│   ├── server.js
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── tests/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── .env.example
+│   └── package.json
+│
+├── docs/
+│   ├── screenshots/
+│   ├── API_DOCUMENTATION.md
+│   ├── TESTING.md
+│   └── CODE0_USAGE.md
+│
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
-## Prerequisites
+## Database Design
 
-- Node.js 20 or newer
-- npm
-- MongoDB local service or MongoDB Atlas
-- Git
+CloudDesk uses three MongoDB collections.
 
-## Setup
+### Users
 
-```powershell
-cd C:\Users\heman\OneDrive\Desktop\CloudDesk
-npm install
-npm run setup
-Copy-Item backend\.env.example backend\.env
-Copy-Item frontend\.env.example frontend\.env
-```
+Stores user account information.
 
-Set `JWT_SECRET` to a strong random value. Configure `MONGODB_URI` for local MongoDB or Atlas.
+| Field | Description |
+| --- | --- |
+| `_id` | Unique MongoDB document ID |
+| `name` | User's full name |
+| `email` | Unique email address |
+| `password` | Hashed password |
+| `createdAt` | Account creation timestamp |
+| `updatedAt` | Account update timestamp |
 
-Local MongoDB default:
+### Incidents
+
+Stores incident records.
+
+| Field | Description |
+| --- | --- |
+| `_id` | Unique MongoDB document ID |
+| `incidentId` | Human-readable incident identifier |
+| `title` | Incident title |
+| `description` | Detailed incident description |
+| `category` | Incident category |
+| `priority` | Incident priority |
+| `status` | Current incident status |
+| `createdBy` | Reference to the owner |
+| `createdAt` | Incident creation timestamp |
+| `updatedAt` | Incident update timestamp |
+| `resolvedAt` | Resolution timestamp |
+
+### Counters
+
+Maintains sequences for generating unique incident identifiers, such as:
 
 ```text
-mongodb://127.0.0.1:27017/clouddesk
+CD-2026-00001
 ```
 
-## Run
+## Incident Categories
 
-```powershell
-npm run dev
-```
+- Network
+- Software
+- Hardware
+- Server
+- Security
+- Other
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
-- Health: http://localhost:5000/api/health
+## Incident Priorities
 
-## Commands
+| Priority | Description |
+| --- | --- |
+| Low | Minor issue with limited impact |
+| Medium | Issue requiring attention |
+| High | Significant operational issue |
+| Critical | Urgent issue affecting important services |
 
-```powershell
+## Incident Statuses
+
+- Open
+- In Progress
+- Resolved
+
+## REST API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/auth/me` | Retrieve authenticated user |
+| PUT | `/api/auth/profile` | Update user profile |
+| POST | `/api/auth/logout` | Logout user |
+
+### Incident Management
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/incidents` | Retrieve incidents |
+| POST | `/api/incidents` | Create an incident |
+| GET | `/api/incidents/:id` | Retrieve incident details |
+| PUT | `/api/incidents/:id` | Update an incident |
+| DELETE | `/api/incidents/:id` | Delete an incident |
+
+### Dashboard and System
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/dashboard/stats` | Retrieve dashboard statistics |
+| GET | `/api/health` | Check API availability |
+
+Most application endpoints require authentication. Incident operations enforce user ownership.
+
+For detailed API information, see:
+
+[API Documentation](docs/API_DOCUMENTATION.md)
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js 24 LTS, version 24.15.0 or later within the 24.x release line
+- npm
+- MongoDB Community Server or MongoDB Atlas
+- Git
+- Visual Studio Code
+
+MongoDB Compass is optional and can be used to inspect database records.
+
+### Step 1: Obtain the Project
+
+Clone the repository using its GitHub URL or download the source code.
+
+Open the CloudDesk root directory in your terminal.
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
 npm run setup
+```
+
+### Step 3: Configure Backend Environment
+
+Create `backend/.env` using `backend/.env.example` as a reference.
+
+Example configuration:
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/clouddesk
+JWT_SECRET=your_secure_random_secret
+JWT_EXPIRES_IN=1d
+CLIENT_URL=http://localhost:5173
+NODE_ENV=development
+```
+
+Replace the JWT secret placeholder with a strong random secret.
+
+For MongoDB Atlas, replace the local MongoDB URI with your own Atlas connection string.
+
+Never commit actual environment files or database credentials.
+
+### Step 4: Configure Frontend Environment
+
+Create `frontend/.env` using `frontend/.env.example`.
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### Step 5: Start MongoDB
+
+Ensure that the local MongoDB service is running, or configure an accessible MongoDB Atlas database.
+
+### Step 6: Run the Application
+
+From the project root:
+
+```bash
 npm run dev
+```
+
+This starts the frontend and backend concurrently.
+
+| Service | URL |
+| --- | --- |
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
+| Health Check | http://localhost:5000/api/health |
+
+## Application Screenshots
+
+### Landing Page
+
+![CloudDesk Landing Page](docs/screenshots/landing.png)
+
+### Login Page
+
+![Login Page](docs/screenshots/login.png)
+
+### Registration Page
+
+![Registration Page](docs/screenshots/register.png)
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### All Incidents
+
+![Incident Management](docs/screenshots/incident.png)
+
+### Create Incident
+
+![Create Incident](docs/screenshots/create-incident.png)
+
+### Incident Details
+
+![Incident Details](docs/screenshots/incident-details.png)
+
+### Edit Incident
+
+![Edit Incident](docs/screenshots/edit-incident.png)
+
+### User Profile
+
+![User Profile](docs/screenshots/profile.png)
+
+## Testing and Quality Assurance
+
+The application was tested using automated integration tests,
+frontend component tests and manual functional testing.
+
+### Automated Testing
+
+Run all automated tests:
+
+```bash
 npm run test
+```
+
+### Test Results
+
+Verified on December 31, 2026.
+
+| Test Suite | Passed | Failed |
+| --- | --- | --- |
+| Backend API Tests | 6 | 0 |
+| Frontend Component Tests | 2 | 0 |
+| Total | 8 | 0 |
+
+### Backend Test Coverage
+
+- User registration and authentication
+- Duplicate email rejection
+- Incident CRUD operations
+- User-specific incident isolation
+- Authentication protection and dashboard statistics
+- Invalid incident IDs and fields
+
+### Frontend Test Coverage
+
+- Login form rendering
+- Registration password confirmation validation
+
+Backend integration tests use an isolated test database through
+mongodb-memory-server.
+
+### Manual Functional Testing
+
+| Test Scenario | Result |
+| --- | --- |
+| User registration | Passed |
+| Duplicate email validation | Passed |
+| Password confirmation validation | Passed |
+| Incorrect login credentials | Passed |
+| Valid login credentials | Passed |
+| Login persistence | Passed |
+| Logout | Passed |
+| Protected route redirection | Passed |
+| Incident creation | Passed |
+| Incident details | Passed |
+| Incident editing | Passed |
+| Incident status updates | Passed |
+| Incident deletion | Passed |
+| Delete confirmation | Passed |
+| Search functionality | Passed |
+| Incident filtering | Passed |
+| Pagination | Passed |
+| Dashboard statistics | Passed |
+| Profile updates | Passed |
+| User data isolation | Passed |
+| MongoDB synchronization | Passed |
+| Mobile responsiveness | Passed |
+
+### Code Quality
+
+```bash
 npm run lint
+```
+
+Verified results:
+
+- Frontend files checked: 20
+- Errors: 0
+- Warnings: 0
+
+### Production Build
+
+```bash
 npm run build
 ```
 
-## Database Models
+Verified results:
 
-### User
+- Build status: Successful
+- Build duration: 2.90 seconds
+- Modules transformed: 2,927
+- JavaScript bundle: 731.75 kB
+- Gzipped JavaScript bundle: 222.52 kB
 
-`name`, `email`, hashed `password`, `createdAt`, `updatedAt`.
+A non-blocking bundle-size optimization warning was reported.
 
-### Incident
+For additional testing documentation, see:
 
-`incidentId`, `title`, `description`, `category`, `priority`, `status`, `createdBy`, `resolvedAt`, `createdAt`, `updatedAt`.
+[Testing Documentation](docs/TESTING.md)
 
-## API Overview
+## Security Features
 
-Authentication: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `PUT /api/auth/profile`.
-
-Incidents: `POST /api/incidents`, `GET /api/incidents`, `GET /api/incidents/:id`, `PUT /api/incidents/:id`, `DELETE /api/incidents/:id`.
-
-Dashboard: `GET /api/dashboard/stats`.
-
-Health: `GET /api/health`.
-
-See [API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
-
-## Testing
-
-Backend tests use an isolated `mongodb-memory-server` database and must not run against development or production MongoDB. Frontend tests cover authentication form validation.
-
-```powershell
-npm run test
-npm run build
-```
-
-Actual results are recorded in [TESTING.md](docs/TESTING.md) after execution.
-
-## Security
-
-- Password hashing with bcrypt cost 12
-- HTTP-only JWT cookies
-- Strict cookie settings in production
-- CORS restricted to `CLIENT_URL`
-- State-changing origin verification
-- User ownership enforced for every incident operation
-- Helmet security headers
+- Password hashing using bcryptjs
+- JWT authentication
+- HTTP-only authentication cookies
+- Protected frontend routes
+- Backend authentication middleware
+- User-specific incident authorization
+- Input validation
 - Authentication rate limiting
+- Restricted CORS configuration
+- Origin verification
+- Helmet security middleware
 - Centralized error handling
+- Environment-based configuration
 
-## AI Development
+Environment files and sensitive credentials are excluded from version control.
 
-Code0 is not available through this assistant. Its required activity log and recommended prompts are documented in [CODE0_USAGE.md](docs/CODE0_USAGE.md); no Code0 usage is represented as completed.
+## Development Challenges and Solutions
+
+| Challenge | Solution |
+| --- | --- |
+| MongoDB connection refused | Configured and started the local MongoDB service |
+| Blank screen after registration | Corrected the invalid JavaScript toUpper() method |
+| Profile page rendering error | Replaced toUpper() with toUpperCase() |
+| Pagination resetting to page one | Separated page navigation from filter reset logic |
+| Inconsistent chart colours | Assigned fixed colours to incident statuses and priorities |
+| Search input not clearing | Reset search state along with URL filters |
+| Inconsistent email normalization | Applied consistent validation to registration and login |
+
+## AI Development Experience
+
+AI coding assistance was used during project development,
+code review and debugging.
+
+The implementation was independently verified using manual
+application testing, MongoDB Compass, automated tests,
+frontend linting and production builds.
+
+### Code0 Integration Status
+
+The Code0 VS Code extension was installed and an attempt was
+made to connect the OpenRouter provider. However, the
+connection could not be completed successfully.
+
+The required 3–5 successful Code0 development activities
+remain pending. No unverified Code0 activities or results
+are claimed.
+
+See [Code0 Usage Documentation](docs/CODE0_USAGE.md).
 
 ## Known Limitations
 
-- MongoDB must be installed or configured externally.
-- Browser-based automated screenshots are manual until a browser automation environment is available.
-- The application does not include email notifications or external integrations.
+- MongoDB must be configured externally.
+- Automated frontend test coverage is currently limited.
+- Additional API integration and regression tests can be added.
+- The frontend build reports a non-blocking bundle-size warning.
+- The project does not currently include team-based incident assignment.
+- Email notifications and external integrations are not implemented.
+- Code0 development activities remain pending due to the connection issue.
 
-## GitHub Submission
+## Future Improvements
 
-```powershell
-git init
-git add .
-git commit -m "feat: build complete CloudDesk MERN application"
-git branch -M main
-git remote add origin https://github.com/<username>/<repository>.git
-git push -u origin main
-```
+- Role-based access control
+- Incident assignment to support engineers
+- Incident activity history
+- Email notifications
+- Enhanced dashboard analytics
+- Improved automated test coverage
+- Lazy loading and code splitting
+- Cloud deployment
 
-Do not publish or push until explicitly approved.
+## Available Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm install` | Install root dependencies |
+| `npm run setup` | Install frontend and backend dependencies |
+| `npm run dev` | Start development servers |
+| `npm run test` | Run automated tests |
+| `npm run lint` | Check frontend code quality |
+| `npm run build` | Generate production frontend build |
+
+## Conclusion
+
+CloudDesk demonstrates full-stack application development
+using MongoDB, Express.js, React.js and Node.js.
+
+It combines secure authentication, database integration,
+REST API development, incident management, data visualization
+and software testing in a maintainable application.
